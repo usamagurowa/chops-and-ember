@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kitchen / Admin Orders</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    .order-card { border: 1px solid #ccc; padding: 12px; margin-bottom: 10px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Incoming Orders</h1>
+  <div id="orders-list">Loading...</div>
+
+  <script>
+    let lastCount = 0;
+
+    async function loadOrders() {
+      const res = await fetch('/api/orders');
+      const orders = await res.json();
+
+      // Notify if a new order arrived since the last check
+      if (lastCount > 0 && orders.length > lastCount) {
+        alert('🔔 New food order received!');
+      }
+      lastCount = orders.length;
+
+      const list = document.getElementById('orders-list');
+      list.innerHTML = orders.map(o => `
+        <div class="order-card">
+          <strong>Order #${o.id}</strong> — ${o.customerName} (${o.phone})<br/>
+          Items: ${JSON.stringify(o.items)}<br/>
+          Total: ${o.total} | Time: ${new Date(o.createdAt).toLocaleTimeString()}
+        </div>
+      `).join('') || '<p>No orders yet.</p>';
+    }
+
+    loadOrders();
+    setInterval(loadOrders, 5000); // Checks for new orders every 5 seconds
+  </script>
+</body>
+</html>

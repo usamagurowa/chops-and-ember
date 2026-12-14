@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chops &amp; Ember — Fine Chops, Grill &amp; Modern Culinary House</title>
+  <meta name="description" content="Experience artisanal small chops, flame-seared lamb &amp; grill platters, and elevated modern cuisine. Order online for express delivery or reserve your table at Chops &amp; Ember." />
+
+  <!-- Luxury Editorial & Modern Sans Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Top Announcement Ribbon -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span class="announcement-dot" aria-hidden="true"></span>
+      <p>Complimentary Express Delivery on Orders Over <strong>$60</strong> &nbsp;&bull;&nbsp; Enjoy 10% Off Your First Order with Code <button type="button" class="promo-copy-pill" id="copyPromoBtn" title="Click to copy promo code">EMBER10</button></p>
+    </div>
+  </div>
+
+  <!-- Glassmorphic Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo" aria-label="Chops & Ember Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.8 8.2L21 11L14.8 13.8L12 20L9.2 13.8L3 11L9.2 8.2L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="12" cy="11" r="2.2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">CHOPS &amp; EMBER</span>
+          <span class="brand-sub">Culinary House &amp; Grill</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#menu" class="nav-link">Menu &amp; Order</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#about" class="nav-link">Our Story</a>
+        <a href="#location" class="nav-link">Location</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-outline-gold btn-sm nav-reserve-btn" data-switch-tab="reservation">Reserve</a>
+        <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Open order bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-trigger-label">Order Bag</span>
+          <span class="cart-badge" id="navCartCount">0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <div class="mobile-nav-links">
+        <a href="#menu" class="mobile-link">Menu &amp; Order</a>
+        <a href="#gallery" class="mobile-link">Food Gallery</a>
+        <a href="#about" class="mobile-link">Our Story</a>
+        <a href="#location" class="mobile-link">Location &amp; Hours</a>
+        <a href="#contact" class="mobile-link">Contact &amp; Reservations</a>
+      </div>
+      <div class="mobile-nav-footer">
+        <a href="#contact" class="btn btn-gold btn-full" data-switch-tab="reservation">Reserve a Table</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-media">
+        <img src="assets/images/hero-feast.jpg" alt="Candlelit luxury table spread with herb-crusted grilled chops, crispy samosas, spring rolls, and glazed skewers" class="hero-bg-img" />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-badge reveal">
+          <span class="badge-line"></span>
+          <span>Artisanal Small Chops &bull; Open-Flame Grill &bull; Fine Dining</span>
+          <span class="badge-line"></span>
+        </div>
+
+        <h1 class="hero-title reveal">
+          Where Bold Flavor Meets <em>Timeless Luxury</em>
+        </h1>
+
+        <p class="hero-subtitle reveal">
+          Indulge in chef-crafted small chops platters, flame-seared lamb chops, smoky signature jollof, and decadent pairings—prepared fresh to order for intimate dining or swift doorstep delivery.
+        </p>
+
+        <div class="hero-cta-group reveal">
+          <a href="#menu" class="btn btn-gold btn-lg">
+            <span>Order Food Now</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="#contact" class="btn btn-glass btn-lg" data-switch-tab="reservation">
+            <span>Reserve a Table</span>
+          </a>
+        </div>
+
+        <!-- Floating Glassmorphic Info Strip -->
+        <div class="hero-metrics reveal">
+          <div class="metric-item">
+            <div class="metric-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+            <div>
+              <strong>4.9 / 5.0</strong>
+              <span>2,400+ Verified Reviews</span>
+            </div>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <div class="metric-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div>
+              <strong>25 – 40 Mins</strong>
+              <span>Hot Express Delivery</span>
+            </div>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <div class="metric-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div>
+              <strong>Victoria Island &amp; Citywide</strong>
+              <span>Dine-In, Pickup &amp; Catering</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#menu" class="scroll-indicator" aria-label="Scroll to menu">
+        <span>Explore Menu</span>
+        <div class="scroll-mouse">
+          <div class="scroll-wheel"></div>
+        </div>
+      </a>
+    </section>
+
+    <!-- Culinary Pillars Strip -->
+    <section class="pillars-strip">
+      <div class="container pillars-grid">
+        <article class="pillar-card reveal">
+          <span class="pillar-num">01</span>
+          <h3>Artisanal Small Chops</h3>
+          <p>Hand-rolled spring rolls, flaky spiced samosas, golden honey-glazed puff-puff, and charred suya skewers made fresh every hour.</p>
+        </article>
+        <article class="pillar-card reveal">
+          <span class="pillar-num">02</span>
+          <h3>Open-Flame Grill</h3>
+          <p>Prime cuts, herb-crusted lamb chops, sticky short ribs, and coastal seafood kissed by charcoal smoke and bespoke spice rubs.</p>
+        </article>
+        <article class="pillar-card reveal">
+          <span class="pillar-num">03</span>
+          <h3>Luxury Events &amp; Delivery</h3>
+          <p>Signature insulated presentation boxes that arrive piping hot at your door, plus bespoke catering platters for private soirées.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Menu & Ordering Section -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <span class="eyebrow">Curated Gastronomy</span>
+          <h2 class="section-title">Signature Menu &amp; <em>Online Ordering</em></h2>
+          <p class="section-desc">
+            Select your favorites, customize spice levels or extra dips, and order directly for express delivery or seamless table pickup.
+          </p>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="menu-controls reveal">
+          <div class="category-tabs" role="tablist" aria-label="Menu Categories" id="categoryTabs">
+            <button type="button" class="tab-pill active" data-category="all" role="tab" aria-selected="true">All Dishes</button>
+            <button type="button" class="tab-pill" data-category="chops" role="tab" aria-selected="false">Signature Chops</button>
+            <button type="button" class="tab-pill" data-category="mains" role="tab" aria-selected="false">Main Courses</button>
+            <button type="button" class="tab-pill" data-category="grill" role="tab" aria-selected="false">Grill &amp; Seafood</button>
+            <button type="button" class="tab-pill" data-category="sweet" role="tab" aria-selected="false">Desserts &amp; Cocktails</button>
+          </div>
+
+          <div class="menu-search-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="menuSearchInput" placeholder="Search chops, lamb, jollof, prawns..." aria-label="Search menu items" />
+          </div>
+        </div>
+
+        <!-- Dynamic Menu Grid -->
+        <div class="menu-grid" id="menuGrid" aria-live="polite">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div class="menu-empty hidden" id="menuEmptyState">
+          <p>No dishes matched your search. Try exploring all our signature creations.</p>
+          <button type="button" class="btn btn-outline-gold" id="resetFiltersBtn">View Full Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Food Gallery Section -->
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-header-split reveal">
+          <div>
+            <span class="eyebrow">A Feast For The Eyes</span>
+            <h2 class="section-title">Culinary <em>Gallery</em></h2>
+          </div>
+          <p class="section-desc">
+            Every plate is styled with Michelin-inspired precision—from golden hand-folded chops to candlelit dining moments. Click any photo to inspect in full detail.
+          </p>
+        </div>
+
+        <div class="gallery-bento" id="galleryGrid">
+          <figure class="gallery-item gallery-item-wide reveal" data-index="0">
+            <img src="assets/images/hero-feast.jpg" alt="Grand Chops & Grill Evening Feast" loading="lazy" />
+            <figcaption>
+              <span class="gallery-tag">Chef's Table</span>
+              <h4>The Grand Chops &amp; Grill Spread</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item reveal" data-index="1">
+            <img src="assets/images/small-chops-platter.jpg" alt="Royal Small Chops Platter" loading="lazy" />
+            <figcaption>
+              <span class="gallery-tag">Signature Chops</span>
+              <h4>Royal Small Chops Board</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item reveal" data-index="2">
+            <img src="assets/images/lamb-chops-grill.jpg" alt="Herb-Crusted Lamb Chops" loading="lazy" />
+            <figcaption>
+              <span class="gallery-tag">Flame Grill</span>
+              <h4>Rosemary-Crusted Lamb Chops</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item reveal" data-index="3">
+            <img src="assets/images/signature-jollof-grill.jpg" alt="Smoky Saffron Jollof & Char-Grilled Chicken" loading="lazy" />
+            <figcaption>
+              <span class="gallery-tag">Main Course</span>
+              <h4>Smoky Ember Jollof &amp; Plantain</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item reveal" data-index="4">
+            <img src="assets/images/glazed-ribs-wings.jpg" alt="Honey-Pepper Glazed Short Ribs & Wings" loading="lazy" />
+            <figcaption>
+              <span class="gallery-tag">Glazed Grill</span>
+              <h4>Honey-Chili Short Ribs &amp; Wings</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item gallery-item-wide reveal" data-index="5">
+            <img src="assets/images/seafood-platter.jpg" alt="Coastal Char-Grilled King Prawns & Sea Bream" loading="lazy" />
+            <figcaption>
+              <span class="gallery-tag">Seafood</span>
+              <h4>Charred King Prawns &amp; Sea Bream</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item reveal" data-index="6">
+            <img src="assets/images/suya-skewers-platter.jpg" alt="Artisanal Spiced Beef Suya Skewers" loading="lazy" />
+            <figcaption>
+              <span class="gallery-tag">Artisanal Skewers</span>
+              <h4>Smoky Yaji Beef Suya Skewers</h4>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item reveal" data-index="7">
+            <img src="assets/images/craft-cocktail-dessert.jpg" alt="Gold-Leaf Chocolate Fondant & Smoked Cocktail" loading="lazy" />
+            <figcaption>
+              <span class="gallery-tag">Sweet &amp; Spirits</span>
+              <h4>24K Gold Fondant &amp; Smoked Old Fashioned</h4>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Our Story Section -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-visual reveal">
+          <div class="about-image-frame">
+            <img src="assets/images/restaurant-ambiance.jpg" alt="Warm luxury interior of Chops & Ember restaurant with emerald velvet booths and amber brass pendant lights" loading="lazy" />
+            <div class="about-floating-card">
+              <span class="floating-year">EST. 2018</span>
+              <p>“Crafted with heritage soul and contemporary fine-dining artistry.”</p>
+              <span class="floating-author">— Chef Adewale &amp; Culinary Team</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <span class="eyebrow">Our Philosophy</span>
+          <h2 class="section-title">Elevated Tradition, <em>Unforgettable Hospitality</em></h2>
+          <p class="about-lead">
+            Born from a passion for uniting celebratory small chops culture with world-class open-flame gastronomy, <strong>Chops &amp; Ember</strong> transforms familiar cravings into extraordinary dining rituals.
+          </p>
+          <p class="about-text">
+            Every samosa pastry is rolled by hand each morning. Our meats are dry-aged and marinated for 24 hours in roasted aromatic spices before hitting live hardwood embers. Whether you are savoring a candlelit dinner in our velvet dining room or unboxing a hot platter at home, every detail is designed to delight.
+          </p>
+
+          <div class="about-stats">
+            <div class="stat-box">
+              <span class="stat-value">100%</span>
+              <span class="stat-label">Fresh Daily Prep</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">45K+</span>
+              <span class="stat-label">Platters Delivered</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">18</span>
+              <span class="stat-label">Master Chefs</span>
+            </div>
+          </div>
+
+          <div class="about-actions">
+            <a href="#menu" class="btn btn-gold">Explore Our Menu</a>
+            <a href="#location" class="btn btn-outline-gold">Visit Our Dining Room</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location & Hours Section -->
+    <section class="section location-section" id="location">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <span class="eyebrow">Find Us</span>
+          <h2 class="section-title">Location &amp; <em>Opening Hours</em></h2>
+          <p class="section-desc">
+            Step into our warm, candlelit flagship dining lounge for lunch, evening cocktails, and late-night chops—or order seamlessly from anywhere in the city.
+          </p>
+        </div>
+
+        <div class="location-grid">
+          <!-- Interactive Dark-Styled Map Card -->
+          <div class="map-card reveal">
+            <div class="map-frame-wrap">
+              <iframe
+                title="Chops & Ember Restaurant Location Map"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=3.4100%2C6.4220%2C3.4420%2C6.4400&amp;layer=mapnik&amp;marker=6.4281%2C3.4219"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+              <div class="map-overlay-card">
+                <div class="map-pin-badge">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Chops &amp; Ember Flagship</strong>
+                  <span>24 Adeola Odeku Boulevard, Victoria Island</span>
+                </div>
+                <a href="https://maps.google.com/?q=Victoria+Island+Lagos" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+                  Directions
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hours & Directions Info Card -->
+          <div class="location-info-card reveal">
+            <div class="status-header">
+              <span class="eyebrow">Dining Lounge &amp; Kitchen</span>
+              <span class="live-status-badge" id="openStatusBadge">
+                <span class="status-dot"></span>
+                <span id="openStatusText">Checking hours...</span>
+              </span>
+            </div>
+
+            <h3>24 Adeola Odeku Boulevard,<br />Victoria Island, Lagos</h3>
+            <p class="location-note">
+              Complimentary valet parking available nightly from 5:00 PM. Private dining alcove seats up to 16 guests.
+            </p>
+
+            <div class="hours-list">
+              <div class="hours-row">
+                <span>Monday – Thursday</span>
+                <strong>11:00 AM – 10:30 PM</strong>
+              </div>
+              <div class="hours-row">
+                <span>Friday – Saturday</span>
+                <strong>11:00 AM – 12:00 AM</strong>
+              </div>
+              <div class="hours-row">
+                <span>Sunday Brunch &amp; Dinner</span>
+                <strong>12:00 PM – 10:30 PM</strong>
+              </div>
+              <div class="hours-row">
+                <span>Express Delivery Dispatch</span>
+                <strong>Daily until 10:30 PM</strong>
+              </div>
+            </div>
+
+            <div class="location-perks">
+              <div class="perk-pill">Complimentary Valet</div>
+              <div class="perk-pill">Private Lounge</div>
+              <div class="perk-pill">Curbside Pickup</div>
+              <div class="perk-pill">Event Catering</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact, Reservations & Catering Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <span class="eyebrow">Concierge &amp; Bookings</span>
+          <h2 class="section-title">Get In Touch Or <em>Reserve Your Table</em></h2>
+          <p class="section-desc">
+            Planning an intimate dinner, birthday celebration, or corporate small-chops catering? Our hospitality concierge is ready to assist.
+          </p>
+
+          <div class="contact-cards">
+            <a href="tel:+2348005550199" class="contact-item-card">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </div>
+              <div>
+                <span class="contact-label">Direct Line &amp; Takeout</span>
+                <strong>+234 (800) 555-0199</strong>
+              </div>
+            </a>
+
+            <a href="mailto:concierge@chopsandember.com" class="contact-item-card">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div>
+                <span class="contact-label">Reservations &amp; Catering</span>
+                <strong>concierge@chopsandember.com</strong>
+              </div>
+            </a>
+
+            <a href="#menu" class="contact-item-card">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </div>
+              <div>
+                <span class="contact-label">WhatsApp Concierge</span>
+                <strong>Instant Order &amp; Event Desk</strong>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Tabbed Reservation & Contact Form -->
+        <div class="contact-form-panel reveal">
+          <div class="form-tabs" role="tablist">
+            <button type="button" class="form-tab active" data-form-tab="reservation" role="tab" aria-selected="true">Reserve a Table</button>
+            <button type="button" class="form-tab" data-form-tab="message" role="tab" aria-selected="false">Contact / Catering</button>
+          </div>
+
+          <!-- Reservation Form -->
+          <form id="reservationForm" class="styled-form active" novalidate>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="resName">Full Name</label>
+                <input type="text" id="resName" placeholder="e.g. Amara Okafor" required />
+              </div>
+              <div class="field-group">
+                <label for="resPhone">Phone Number</label>
+                <input type="tel" id="resPhone" placeholder="+234 800 000 0000" required />
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="field-group">
+                <label for="resDate">Date</label>
+                <input type="date" id="resDate" required />
+              </div>
+              <div class="field-group">
+                <label for="resTime">Time</label>
+                <select id="resTime" required>
+                  <option value="12:30 PM">12:30 PM</option>
+                  <option value="02:00 PM">02:00 PM</option>
+                  <option value="05:30 PM">05:30 PM</option>
+                  <option value="07:00 PM" selected>07:00 PM</option>
+                  <option value="08:30 PM">08:30 PM</option>
+                  <option value="09:30 PM">09:30 PM</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="resGuests">Guests</label>
+                <select id="resGuests" required>
+                  <option value="2 Guests" selected>2 Guests</option>
+                  <option value="4 Guests">4 Guests</option>
+                  <option value="6 Guests">6 Guests</option>
+                  <option value="8+ VIP Table">8+ VIP Table</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="resNotes">Special Requests / Occasion</label>
+              <textarea id="resNotes" rows="3" placeholder="Birthday celebration, window booth, dietary preferences..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-full btn-lg">Confirm Table Reservation</button>
+          </form>
+
+          <!-- General Contact / Catering Form -->
+          <form id="contactForm" class="styled-form" novalidate>
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="msgName">Your Name</label>
+                <input type="text" id="msgName" placeholder="Full Name" required />
+              </div>
+              <div class="field-group">
+                <label for="msgEmail">Email Address</label>
+                <input type="email" id="msgEmail" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="msgTopic">Inquiry Type</label>
+              <select id="msgTopic">
+                <option value="Event & Party Chops Catering">Event &amp; Party Chops Catering</option>
+                <option value="Private Dining Room">Private Dining Room</option>
+                <option value="Order Assistance">Order Assistance</option>
+                <option value="General Feedback">General Inquiry</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="msgBody">Message</label>
+              <textarea id="msgBody" rows="4" placeholder="Tell us about your event date, guest count, or question..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-full btn-lg">Send Message to Concierge</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Luxury Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L14.8 8.2L21 11L14.8 13.8L12 20L9.2 13.8L3 11L9.2 8.2L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="12" cy="11" r="2.2" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">CHOPS &amp; EMBER</span>
+            <span class="brand-sub">Culinary House &amp; Grill</span>
+          </span>
+        </a>
+        <p class="footer-desc">
+          Artisanal small chops, flame-kissed grills, and elevated dining crafted with passion in the heart of Victoria Island.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <a href="#menu">Menu &amp; Online Order</a>
+        <a href="#gallery">Food Gallery</a>
+        <a href="#about">Our Story</a>
+        <a href="#location">Location &amp; Hours</a>
+        <a href="#contact">Reservations &amp; Catering</a>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>The Ember Society</h4>
+        <p>Join for secret tasting menus, seasonal platters, and VIP invitations.</p>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email" required aria-label="Email address" />
+          <button type="submit" class="btn btn-gold btn-sm">Join</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear">2026</span> Chops &amp; Ember Culinary House. All rights reserved.</p>
+      <div class="footer-socials">
+        <a href="#contact" aria-label="Instagram">Instagram</a>
+        <a href="#contact" aria-label="TikTok">TikTok</a>
+        <a href="#contact" aria-label="X">X / Twitter</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Mobile/Desktop Quick Cart Bar (appears when items in cart) -->
+  <button type="button" class="floating-cart-bar hidden" id="floatingCartBar" aria-label="View your food order">
+    <span class="fcb-count" id="fcbCount">0 items</span>
+    <span class="fcb-label">View Order &amp; Checkout</span>
+    <span class="fcb-total" id="fcbTotal">$0.00</span>
+  </button>
+
+  <!-- Dish Customization Modal -->
+  <div class="modal-backdrop" id="dishModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dishModalTitle">
+    <div class="modal-card dish-modal-card">
+      <button type="button" class="modal-close" id="closeDishModal" aria-label="Close dish details">&times;</button>
+      <div class="dish-modal-media">
+        <img id="dishModalImg" src="" alt="" />
+        <span class="dish-modal-badge" id="dishModalBadge"></span>
+      </div>
+      <div class="dish-modal-body">
+        <div class="dish-modal-head">
+          <h3 id="dishModalTitle">Dish Name</h3>
+          <span class="dish-modal-base-price" id="dishModalPrice">$0.00</span>
+        </div>
+        <p class="dish-modal-desc" id="dishModalDesc"></p>
+
+        <div class="custom-section">
+          <label class="custom-label">Portion Size</label>
+          <div class="option-pills" id="sizeOptions">
+            <button type="button" class="opt-pill active" data-size="Regular" data-delta="0">Regular</button>
+            <button type="button" class="opt-pill" data-size="Grand Sharing" data-delta="12">Grand Sharing (+$12)</button>
+          </div>
+        </div>
+
+        <div class="custom-section">
+          <label class="custom-label">Spice Level</label>
+          <div class="option-pills" id="spiceOptions">
+            <button type="button" class="opt-pill" data-spice="Mild">Mild</button>
+            <button type="button" class="opt-pill active" data-spice="Signature Medium">Signature Medium</button>
+            <button type="button" class="opt-pill" data-spice="Fiery Ember">Fiery Ember</button>
+          </div>
+        </div>
+
+        <div class="custom-section">
+          <label class="custom-label">Chef's Enhancements (Optional)</label>
+          <div class="addon-checks" id="addonOptions">
+            <label class="addon-item">
+              <input type="checkbox" value="Signature Pepper Dip" data-price="3" />
+              <span>Signature Red Pepper Dip</span>
+              <small>+$3.00</small>
+            </label>
+            <label class="addon-item">
+              <input type="checkbox" value="Caramelized Sweet Plantain" data-price="5" />
+              <span>Caramelized Sweet Plantain</span>
+              <small>+$5.00</small>
+            </label>
+            <label class="addon-item">
+              <input type="checkbox" value="Truffle Yam Fries" data-price="6" />
+              <span>Crispy Truffle Yam Fries</span>
+              <small>+$6.00</small>
+            </label>
+          </div>
+        </div>
+
+        <div class="custom-section">
+          <label class="custom-label" for="dishNoteInput">Kitchen Note</label>
+          <input type="text" id="dishNoteInput" placeholder="Any allergies or extra requests..." />
+        </div>
+
+        <div class="dish-modal-footer">
+          <div class="qty-stepper">
+            <button type="button" id="modalQtyMinus" aria-label="Decrease quantity">&minus;</button>
+            <span id="modalQtyValue">1</span>
+            <button type="button" id="modalQtyPlus" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="btn btn-gold btn-full" id="modalAddToOrderBtn">
+            Add to Order &bull; <span id="modalTotalPrice">$0.00</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Order Bag & Checkout Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <aside class="cart-drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h3 id="cartDrawerTitle">Your Order Bag</h3>
+          <span class="drawer-subtitle" id="drawerItemSummary">0 items selected</span>
+        </div>
+        <button type="button" class="modal-close static-close" id="closeCartBtn" aria-label="Close order bag">&times;</button>
+      </div>
+
+      <!-- View 1: Bag Items -->
+      <div class="drawer-view active" id="cartBagView">
+        <div class="fulfillment-toggle" role="radiogroup" aria-label="Fulfillment Method">
+          <button type="button" class="fulfill-btn active" data-mode="delivery">Express Delivery</button>
+          <button type="button" class="fulfill-btn" data-mode="pickup">Restaurant Pickup</button>
+        </div>
+
+        <div class="cart-items-list" id="cartItemsList">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="cart-empty-state" id="cartEmptyState">
+          <div class="empty-bag-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </div>
+          <h4>Your order bag is empty</h4>
+          <p>Explore our artisanal chops, flame-seared grills, and signature dishes to begin your feast.</p>
+          <button type="button" class="btn btn-outline-gold" id="browseMenuFromCart">Browse Menu</button>
+        </div>
+
+        <div class="cart-footer" id="cartFooter">
+          <div class="promo-row">
+            <input type="text" id="promoInput" placeholder="Promo code (try EMBER10)" aria-label="Promo code" />
+            <button type="button" class="btn btn-outline-gold btn-sm" id="applyPromoBtn">Apply</button>
+          </div>
+
+          <div class="totals-breakdown">
+            <div class="total-line">
+              <span>Subtotal</span>
+              <span id="cartSubtotal">$0.00</span>
+            </div>
+            <div class="total-line hidden" id="promoDiscountRow">
+              <span>Promo Discount (10%)</span>
+              <span class="text-gold" id="cartDiscount">-$0.00</span>
+            </div>
+            <div class="total-line">
+              <span id="deliveryFeeLabel">Express Delivery</span>
+              <span id="cartDeliveryFee">$5.00</span>
+            </div>
+            <div class="total-line total-grand">
+              <span>Total</span>
+              <span id="cartGrandTotal">$0.00</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-gold btn-full btn-lg" id="proceedCheckoutBtn">
+            Proceed to Checkout
+          </button>
+        </div>
+      </div>
+
+      <!-- View 2: Checkout Details -->
+      <div class="drawer-view" id="cartCheckoutView">
+        <button type="button" class="back-link-btn" id="backToBagBtn">&larr; Back to Order Bag</button>
+
+        <form id="checkoutForm" class="checkout-form" novalidate>
+          <div class="field-group">
+            <label for="chkName">Full Name</label>
+            <input type="text" id="chkName" placeholder="Your full name" required />
+          </div>
+          <div class="field-group">
+            <label for="chkPhone">Phone Number</label>
+            <input type="tel" id="chkPhone" placeholder="+234 800 000 0000" required />
+          </div>
+          <div class="field-group" id="deliveryAddressGroup">
+            <label for="chkAddress">Delivery Address</label>
+            <textarea id="chkAddress" rows="2" placeholder="Street address, apartment, landmark..." required></textarea>
+          </div>
+          <div class="field-group hidden" id="pickupTimeGroup">
+            <label for="chkPickupTime">Preferred Pickup Time</label>
+            <select id="chkPickupTime">
+              <option value="In 25 Minutes (ASAP)">In 25 Minutes (ASAP)</option>
+              <option value="In 45 Minutes">In 45 Minutes</option>
+              <option value="In 1 Hour">In 1 Hour</option>
+              <option value="Tonight at 7:30 PM">Tonight at 7:30 PM</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label>Payment Method</label>
+            <div class="payment-options">
+              <label class="payment-radio">
+                <input type="radio" name="paymentMethod" value="Card / Apple Pay" checked />
+                <span>Card / Pay Online</span>
+              </label>
+              <label class="payment-radio">
+                <input type="radio" name="paymentMethod" value="Instant Bank Transfer" />
+                <span>Bank Transfer</span>
+              </label>
+              <label class="payment-radio">
+                <input type="radio" name="paymentMethod" value="Pay on Delivery" />
+                <span>Pay on Delivery</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="checkout-summary-pill">
+            <span>Amount Due</span>
+            <strong id="checkoutTotalDisplay">$0.00</strong>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-full btn-lg">Place Order Now</button>
+        </form>
+      </div>
+
+      <!-- View 3: Order Confirmed & Live Tracker -->
+      <div class="drawer-view" id="cartSuccessView">
+        <div class="order-success-box">
+          <div class="success-check">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <span class="eyebrow">Order Confirmed</span>
+          <h4 id="confirmedOrderId">Order #CE-8842</h4>
+          <p id="confirmedOrderMsg">Thank you! Our chefs have fired up the grill for your order.</p>
+
+          <div class="tracker-steps" id="orderTracker">
+            <div class="tracker-step active" data-step="1">
+              <span class="step-dot"></span>
+              <div>
+                <strong>Order Received</strong>
+                <small>Sent to Chops &amp; Ember kitchen</small>
+              </div>
+            </div>
+            <div class="tracker-step" data-step="2">
+              <span class="step-dot"></span>
+              <div>
+                <strong>Preparing Fresh on the Grill</strong>
+                <small>Estimated prep: 18–25 mins</small>
+              </div>
+            </div>
+            <div class="tracker-step" data-step="3">
+              <span class="step-dot"></span>
+              <div>
+                <strong id="trackerFinalTitle">Out for Express Delivery</strong>
+                <small id="trackerFinalSub">Piping hot in luxury thermal packaging</small>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-outline-gold btn-full" id="startNewOrderBtn">Continue Exploring</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Fullscreen Gallery Lightbox -->
+  <div class="lightbox-backdrop" id="lightboxModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo gallery viewer">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close gallery">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">&#8249;</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
