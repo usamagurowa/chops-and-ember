@@ -4,6 +4,45 @@
 
 'use strict';
 
+// --- Restaurant Contact & Notification Configuration ---
+const RESTAURANT_CONFIG = {
+  name: 'Chops & Ember',
+  whatsappNumber: '2347067144519', // International format without '+' or leading '0'
+  displayPhone: '+234 706 714 4519',
+  email: 'usamahassangurowa@gmail.com'
+};
+
+function buildWhatsAppUrl(message) {
+  return `https://wa.me/${RESTAURANT_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+async function sendEmailNotification(subject, payload) {
+  const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(RESTAURANT_CONFIG.email)}`;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      signal: controller.signal,
+      body: JSON.stringify({
+        _subject: subject,
+        _template: 'table',
+        _captcha: 'false',
+        ...payload
+      })
+    });
+    clearTimeout(timer);
+    return response.ok;
+  } catch {
+    clearTimeout(timer);
+    return false;
+  }
+}
+
 // --- Curated Menu Catalog ---
 const MENU_ITEMS = [
   {
@@ -762,11 +801,48 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!form.reportValidity()) return;
 
     const customerName = document.getElementById('chkName').value.trim();
+    const customerPhone = document.getElementById('chkPhone').value.trim();
+    const deliveryAddress = document.getElementById('chkAddress').value.trim();
+    const pickupTime = document.getElementById('chkPickupTime').value;
+    const paymentMethod = form.querySelector('input[name="paymentMethod"]:checked')?.value || 'Card / Pay Online';
+
+    const { subtotal, discount, deliveryFee, total } = calculateTotals();
     const orderNum = `CE-${Math.floor(1000 + Math.random() * 9000)}`;
+    const fulfillmentSummary =
+      state.fulfillment === 'pickup'
+        ? `Restaurant Pickup (${pickupTime})`
+        : `Express Delivery — ${deliveryAddress}`;
+
+    const itemsLines = state.cart.map((item, idx) => {
+      const details = [item.size, item.spice, ...item.addons];
+      if (item.note) details.push(`Note: ${item.note}`);
+      return `${idx + 1}. ${item.qty}x ${item.name} (${details.join(', ')}) — ${formatMoney(item.unitPrice * item.qty)}`;
+    });
+
+    const whatsappText = [
+      `🍽️ *NEW FOOD ORDER — ${RESTAURANT_CONFIG.name}*`,
+      `*Order ID:* #${orderNum}`,
+      `*Customer:* ${customerName}`,
+      `*Phone:* ${customerPhone}`,
+      `*Fulfillment:* ${fulfillmentSummary}`,
+      `*Payment:* ${paymentMethod}`,
+      '',
+      '*Ordered Items:*',
+      ...itemsLines,
+      '',
+      `*Subtotal:* ${formatMoney(subtotal)}`,
+      ...(discount > 0 ? [`*Promo Discount (10%):* -${formatMoney(discount)}`] : []),
+      `*Delivery Fee:* ${deliveryFee === 0 ? 'Free' : formatMoney(deliveryFee)}`,
+      `*GRAND TOTAL:* ${formatMoney(total)}`
+    ].join('\n');
+
+    const whatsappUrl = buildWhatsAppUrl(whatsappText);
+
+    // 1. Instantly show confirmation screen & WhatsApp button (zero waiting!)
     document.getElementById('confirmedOrderId').textContent = `Order #${orderNum}`;
     document.getElementById('confirmedOrderMsg').textContent =
       state.fulfillment === 'pickup'
-        ? `Thank you, ${customerName}! Your order will be ready for pickup at our Victoria Island lounge.`
+        ? `Thank you, ${customerName}! Your order will be ready for pickup at our lounge.`
         : `Thank you, ${customerName}! Our chefs are firing up the grill for your express delivery.`;
 
     document.getElementById('trackerFinalTitle').textContent =
@@ -776,7 +852,13 @@ document.addEventListener('DOMContentLoaded', () => {
         ? 'Packed warm at the concierge desk'
         : 'Piping hot in luxury thermal packaging';
 
-    // Clear cart & show confirmation
+    const emailStatusNote = document.getElementById('emailStatusNote');
+    emailStatusNote.textContent = 'Ready for WhatsApp • Sending email copy in background...';
+
+    const waBtn = document.getElementById('whatsappOrderBtn');
+    waBtn.href = whatsappUrl;
+
+    // Clear cart & switch to confirmation immediately
     state.cart = [];
     state.promoApplied = false;
     document.getElementById('promoInput').value = '';
@@ -786,7 +868,28 @@ document.addEventListener('DOMContentLoaded', () => {
     form.reset();
 
     setDrawerView('cartSuccessView');
-    showToast(`Order #${orderNum} confirmed!`);
+    showToast(`Order #${orderNum} ready! Opening WhatsApp...`);
+
+    // 2. Open WhatsApp immediately during the click gesture so browsers don't block it
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+    // 3. Send email notification in the background without blocking the UI
+    sendEmailNotification(`New Food Order #${orderNum} — ${customerName}`, {
+      Order_ID: `#${orderNum}`,
+      Customer_Name: customerName,
+      Phone: customerPhone,
+      Fulfillment: fulfillmentSummary,
+      Payment_Method: paymentMethod,
+      Items: itemsLines.join(' | '),
+      Subtotal: formatMoney(subtotal),
+      Discount: discount > 0 ? `-${formatMoney(discount)}` : 'None',
+      Delivery_Fee: deliveryFee === 0 ? 'Free' : formatMoney(deliveryFee),
+      Grand_Total: formatMoney(total)
+    }).then((emailSent) => {
+      emailStatusNote.textContent = emailSent
+        ? 'Order emailed to our kitchen & ready on WhatsApp.'
+        : 'Tap the button below to confirm your order on WhatsApp.';
+    });
 
     // Subtle animated progression on tracker
     const steps = document.querySelectorAll('#orderTracker .tracker-step');
@@ -836,11 +939,38 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('reservationForm').addEventListener('submit', (e) => {
     e.preventDefault();
     if (!e.target.reportValidity()) return;
+
     const name = document.getElementById('resName').value.trim();
+    const phone = document.getElementById('resPhone').value.trim();
     const date = document.getElementById('resDate').value;
     const time = document.getElementById('resTime').value;
     const guests = document.getElementById('resGuests').value;
-    showToast(`Table reserved for ${name} (${guests}) on ${date} at ${time}.`);
+    const notes = document.getElementById('resNotes').value.trim() || 'None';
+
+    const waMsg = [
+      `📅 *TABLE RESERVATION — ${RESTAURANT_CONFIG.name}*`,
+      `*Name:* ${name}`,
+      `*Phone:* ${phone}`,
+      `*Date:* ${date}`,
+      `*Time:* ${time}`,
+      `*Guests:* ${guests}`,
+      `*Requests:* ${notes}`
+    ].join('\n');
+
+    // Instant WhatsApp & UI feedback while email sends in background
+    showToast(`Reservation ready for ${name} (${guests}) on ${date} at ${time}.`);
+    window.open(buildWhatsAppUrl(waMsg), '_blank', 'noopener,noreferrer');
+
+    sendEmailNotification(`Table Reservation — ${name} (${date})`, {
+      Type: 'Table Reservation',
+      Guest_Name: name,
+      Phone: phone,
+      Date: date,
+      Time: time,
+      Guests: guests,
+      Special_Requests: notes
+    });
+
     e.target.reset();
     resDateInput.value = todayISO;
   });
@@ -848,14 +978,41 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('contactForm').addEventListener('submit', (e) => {
     e.preventDefault();
     if (!e.target.reportValidity()) return;
+
     const name = document.getElementById('msgName').value.trim();
-    showToast(`Thank you, ${name}! Our concierge will reply shortly.`);
+    const email = document.getElementById('msgEmail').value.trim();
+    const topic = document.getElementById('msgTopic').value;
+    const body = document.getElementById('msgBody').value.trim();
+
+    const waMsg = [
+      `✉️ *NEW INQUIRY — ${RESTAURANT_CONFIG.name}*`,
+      `*Topic:* ${topic}`,
+      `*Name:* ${name}`,
+      `*Email:* ${email}`,
+      `*Message:* ${body}`
+    ].join('\n');
+
+    // Instant WhatsApp & UI feedback while email sends in background
+    showToast(`Thank you, ${name}! Opening WhatsApp & sending email...`);
+    window.open(buildWhatsAppUrl(waMsg), '_blank', 'noopener,noreferrer');
+
+    sendEmailNotification(`${topic} — ${name}`, {
+      Inquiry_Type: topic,
+      Sender_Name: name,
+      Sender_Email: email,
+      Message: body
+    });
+
     e.target.reset();
   });
 
-  document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+  document.getElementById('newsletterForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!e.target.reportValidity()) return;
+    const subscriberEmail = document.getElementById('newsletterEmail').value.trim();
+    await sendEmailNotification('New Newsletter Subscriber — The Ember Society', {
+      Subscriber_Email: subscriberEmail
+    });
     showToast('Welcome to The Ember Society! Check your inbox for VIP perks.');
     e.target.reset();
   });
