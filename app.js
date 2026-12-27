@@ -130,7 +130,7 @@ let state = {
 
 // --- Helper Utilities ---
 function formatMoney(amount) {
-  return `$${amount.toFixed(2)}`;
+  return `₦${amount.toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 function loadCart() {
@@ -382,7 +382,7 @@ function updateCartUI() {
     feeLabel.textContent = 'Restaurant Pickup';
     feeValue.textContent = 'Free';
   } else if (subtotal >= 60) {
-    feeLabel.textContent = 'Express Delivery (Orders $60+)';
+    feeLabel.textContent = 'Express Delivery (Orders ₦60+)';
     feeValue.textContent = 'Complimentary';
   } else {
     feeLabel.textContent = 'Express Delivery';
@@ -756,71 +756,42 @@ document.addEventListener('DOMContentLoaded', () => {
     setDrawerView('cartBagView');
   });
 
-  document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+  document.getElementById('checkoutForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const form = e.target;
     if (!form.reportValidity()) return;
 
     const customerName = document.getElementById('chkName').value.trim();
-    const phone = document.getElementById('chkPhone').value.trim();
-    const { total } = calculateTotals();
-    const cartItems = state.cart.map((item) => ({ ...item }));
-    const submitButton = form.querySelector('button[type="submit"]');
+    const orderNum = `CE-${Math.floor(1000 + Math.random() * 9000)}`;
+    document.getElementById('confirmedOrderId').textContent = `Order #${orderNum}`;
+    document.getElementById('confirmedOrderMsg').textContent =
+      state.fulfillment === 'pickup'
+        ? `Thank you, ${customerName}! Your order will be ready for pickup at our Victoria Island lounge.`
+        : `Thank you, ${customerName}! Our chefs are firing up the grill for your express delivery.`;
 
-    submitButton.disabled = true;
-    submitButton.textContent = 'Placing Order...';
+    document.getElementById('trackerFinalTitle').textContent =
+      state.fulfillment === 'pickup' ? 'Ready for Lounge Pickup' : 'Out for Express Delivery';
+    document.getElementById('trackerFinalSub').textContent =
+      state.fulfillment === 'pickup'
+        ? 'Packed warm at the concierge desk'
+        : 'Piping hot in luxury thermal packaging';
 
-    try {
-      const response = await fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          customerName,
-          phone,
-          items: cartItems,
-          total
-        })
-      });
+    // Clear cart & show confirmation
+    state.cart = [];
+    state.promoApplied = false;
+    document.getElementById('promoInput').value = '';
+    saveCart();
+    updateCartUI();
+    renderMenu();
+    form.reset();
 
-      if (!response.ok) throw new Error('Failed to place order');
+    setDrawerView('cartSuccessView');
+    showToast(`Order #${orderNum} confirmed!`);
 
-      const data = await response.json();
-      const orderNum = data.orderId;
-      document.getElementById('confirmedOrderId').textContent = `Order #${orderNum}`;
-      document.getElementById('confirmedOrderMsg').textContent =
-        state.fulfillment === 'pickup'
-          ? `Thank you, ${customerName}! Your order will be ready for pickup at our Victoria Island lounge.`
-          : `Thank you, ${customerName}! Our chefs are firing up the grill for your express delivery.`;
-
-      document.getElementById('trackerFinalTitle').textContent =
-        state.fulfillment === 'pickup' ? 'Ready for Lounge Pickup' : 'Out for Express Delivery';
-      document.getElementById('trackerFinalSub').textContent =
-        state.fulfillment === 'pickup'
-          ? 'Packed warm at the concierge desk'
-          : 'Piping hot in luxury thermal packaging';
-
-      // Clear cart only after the server confirms the order
-      state.cart = [];
-      state.promoApplied = false;
-      document.getElementById('promoInput').value = '';
-      saveCart();
-      updateCartUI();
-      renderMenu();
-      form.reset();
-
-      setDrawerView('cartSuccessView');
-      showToast(`Order #${orderNum} confirmed!`);
-
-      // Subtle animated progression on tracker
-      const steps = document.querySelectorAll('#orderTracker .tracker-step');
-      steps.forEach((s, i) => s.classList.toggle('active', i === 0));
-      setTimeout(() => steps[1]?.classList.add('active'), 1600);
-    } catch (error) {
-      showToast('Failed to place order. Please try again.');
-    } finally {
-      submitButton.disabled = false;
-      submitButton.textContent = 'Place Order Now';
-    }
+    // Subtle animated progression on tracker
+    const steps = document.querySelectorAll('#orderTracker .tracker-step');
+    steps.forEach((s, i) => s.classList.toggle('active', i === 0));
+    setTimeout(() => steps[1]?.classList.add('active'), 1600);
   });
 
   document.getElementById('startNewOrderBtn').addEventListener('click', () => {
